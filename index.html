@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debdeep Banerjee · Equity Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --navy:#0b1120;
+  --navy2:#111827;
+  --navy3:#1a2235;
+  --navy4:#1e2d45;
+  --gold:#c9a84c;
+  --gold2:#e8c97a;
+  --gold-faint:rgba(201,168,76,0.08);
+  --gold-border:rgba(201,168,76,0.22);
+  --text:#e8edf5;
+  --text2:#a0aec0;
+  --text3:#6b7a99;
+  --green:#3ecf8e;
+  --green-bg:rgba(62,207,142,0.09);
+  --red:#f56565;
+  --red-bg:rgba(245,101,101,0.09);
+  --amber:#f6ad55;
+  --amber-bg:rgba(246,173,85,0.09);
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --mono:'DM Mono',monospace;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+  --radius:10px;
+  --radius-lg:14px;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6}
+
+/* ── HEADER ── */
+.site-header{
+  background:linear-gradient(180deg,#0d1626 0%,var(--navy) 100%);
+  border-bottom:1px solid var(--gold-border);
+  padding:0 40px;
+  position:sticky;top:0;z-index:50;
+}
+.header-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{
+  width:36px;height:36px;border:1.5px solid var(--gold);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:700;
+  letter-spacing:-0.5px;
+}
+.logo-text{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--text);letter-spacing:-0.3px}
+.logo-sub{font-size:10px;color:var(--text3);font-family:var(--mono);letter-spacing:0.06em;margin-top:1px}
+.header-links{display:flex;align-items:center;gap:20px}
+.header-link{
+  font-size:12px;font-family:var(--mono);color:var(--text2);
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  transition:color 0.15s;letter-spacing:0.02em;
+}
+.header-link:hover{color:var(--gold)}
+.header-link svg{width:13px;height:13px;flex-shrink:0}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#0d1626 0%,#0f1d35 50%,#0b1120 100%);
+  border-bottom:1px solid var(--border2);
+  padding:56px 40px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;
+}
+.hero-eyebrow{
+  font-size:10px;font-family:var(--mono);color:var(--gold);
+  letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);opacity:0.6}
+.hero-name{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-1px;color:var(--text);margin-bottom:8px}
+.hero-name span{color:var(--gold)}
+.hero-desc{font-size:14px;color:var(--text2);max-width:480px;line-height:1.75;margin-bottom:20px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{
+  font-size:11px;font-family:var(--mono);
+  padding:4px 12px;border-radius:20px;
+  border:1px solid var(--gold-border);
+  color:var(--gold2);background:var(--gold-faint);
+  letter-spacing:0.04em;
+}
+.hero-stat-block{
+  display:flex;flex-direction:column;gap:12px;
+  border-left:1px solid var(--border2);padding-left:40px;
+}
+.hero-stat{text-align:right}
+.hero-stat-val{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--gold);line-height:1}
+.hero-stat-lbl{font-size:10px;font-family:var(--mono);color:var(--text3);letter-spacing:0.07em;margin-top:3px}
+
+/* ── MAIN ── */
+.main{max-width:1100px;margin:0 auto;padding:36px 40px 80px}
+
+/* ── KPI STRIP ── */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.kpi{
+  background:var(--navy2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.kpi:hover{border-color:var(--gold-border)}
+.kpi::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold) 0%,transparent 100%);
+  opacity:0;transition:opacity 0.2s;
+}
+.kpi:hover::after{opacity:0.5}
+.kpi-lbl{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.kpi-val{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
+.kpi-val.up{color:var(--green)}
+.kpi-val.dn{color:var(--red)}
+.kpi-val.neu{color:var(--text)}
+.kpi-val.gold{color:var(--gold)}
+.kpi-sub{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* ── SECTION HEADER ── */
+.section-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.section-title{
+  font-family:var(--serif);font-size:18px;font-weight:600;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::before{content:'';width:3px;height:18px;background:var(--gold);border-radius:2px;display:block}
+
+/* ── CHART ── */
+.chart-card{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:22px 24px;margin-bottom:28px;
+}
+.chart-card-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;
+}
+.chart-card-title{font-size:13px;font-weight:500;color:var(--text2);font-family:var(--mono);letter-spacing:0.03em}
+.chart-legend{display:flex;gap:16px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-family:var(--mono);color:var(--text3)}
+.legend-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:4px;background:var(--navy2);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-bottom:14px;width:fit-content}
+.tab{
+  font-size:12px;font-family:var(--mono);padding:6px 18px;border-radius:7px;
+  border:none;cursor:pointer;color:var(--text3);background:transparent;
+  transition:all 0.15s;letter-spacing:0.03em;
+}
+.tab.active{background:var(--navy4);color:var(--text);border:1px solid var(--gold-border)}
+.tab:hover:not(.active){color:var(--text2)}
+
+/* ── TABLE ── */
+.table-card{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;margin-bottom:28px;
+}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead{background:rgba(201,168,76,0.04);border-bottom:1px solid var(--gold-border)}
+th{
+  padding:11px 16px;text-align:left;
+  font-family:var(--mono);font-size:9.5px;color:var(--gold);
+  text-transform:uppercase;letter-spacing:0.1em;font-weight:500;white-space:nowrap;
+}
+td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.015)}
+.ticker{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--text);letter-spacing:0.03em}
+.co-name{font-size:10.5px;color:var(--text3);margin-top:2px;font-family:var(--sans)}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-family:var(--mono);font-weight:500}
+.pill.long{background:var(--green-bg);color:var(--green);border:1px solid rgba(62,207,142,0.2)}
+.pill.short{background:var(--red-bg);color:var(--red);border:1px solid rgba(245,101,101,0.2)}
+.pill.open{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(246,173,85,0.2)}
+.pnl-pos{color:var(--green);font-family:var(--mono);font-weight:500}
+.pnl-neg{color:var(--red);font-family:var(--mono);font-weight:500}
+.pnl-open{color:var(--amber);font-family:var(--mono)}
+.mono-cell{font-family:var(--mono);color:var(--text2)}
+.session-cell{font-family:var(--mono);color:var(--amber);font-size:11.5px}
+.thesis-cell{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text3);font-size:11px;cursor:help}
+.date-cell{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.empty-row{padding:48px;text-align:center;color:var(--text3);font-family:var(--mono);font-size:12px;letter-spacing:0.04em}
+
+/* ── BUTTONS ── */
+.add-btn{
+  background:var(--gold);color:#0b1120;border:none;
+  border-radius:8px;padding:10px 22px;font-size:13px;font-weight:600;
+  font-family:var(--sans);cursor:pointer;transition:all 0.15s;letter-spacing:0.01em;
+}
+.add-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.add-btn:active{transform:translateY(0)}
+.icon-btn{
+  background:none;border:1px solid var(--border);border-radius:6px;
+  color:var(--text3);font-size:10px;padding:4px 9px;cursor:pointer;
+  font-family:var(--mono);transition:all 0.15s;
+}
+.icon-btn:hover{border-color:var(--border2);color:var(--text)}
+.icon-btn.del-btn:hover{border-color:rgba(245,101,101,0.4);color:var(--red)}
+
+/* ── MODAL ── */
+.modal-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(5,10,20,0.85);z-index:200;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--navy2);border:1px solid var(--gold-border);
+  border-radius:var(--radius-lg);padding:32px;width:520px;
+  max-width:95vw;max-height:90vh;overflow-y:auto;
+  box-shadow:0 24px 80px rgba(0,0,0,0.6);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.modal-title{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--text)}
+.modal-close{background:none;border:1px solid var(--border2);border-radius:6px;color:var(--text3);font-size:16px;width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:9.5px;font-family:var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:0.1em}
+input,select,textarea{
+  background:var(--navy);border:1px solid var(--border2);
+  border-radius:7px;padding:10px 13px;color:var(--text);
+  font-size:13px;font-family:var(--mono);outline:none;width:100%;
+  transition:border-color 0.15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input::placeholder{color:var(--text3)}
+select option{background:var(--navy2)}
+textarea{resize:vertical;min-height:68px;font-family:var(--sans);font-size:13px;line-height:1.6}
+.modal-actions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.btn-cancel{
+  background:transparent;color:var(--text3);
+  border:1px solid var(--border2);border-radius:8px;
+  padding:10px 18px;font-size:13px;font-family:var(--sans);
+  cursor:pointer;transition:all 0.15s;
+}
+.btn-cancel:hover{color:var(--text)}
+
+/* ── FOOTER ── */
+.site-footer{
+  border-top:1px solid var(--border);
+  padding:24px 40px;
+  background:var(--navy2);
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:11px;font-family:var(--mono);color:var(--text3)}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-size:11px;font-family:var(--mono);color:var(--text3);text-decoration:none;transition:color 0.15s}
+.footer-link:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.kpi{animation:fadeUp 0.4s ease both}
+.kpi:nth-child(1){animation-delay:0.05s}
+.kpi:nth-child(2){animation-delay:0.1s}
+.kpi:nth-child(3){animation-delay:0.15s}
+.kpi:nth-child(4){animation-delay:0.2s}
+
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-stat-block{display:none}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .site-header,.hero,.main,.site-footer{padding-left:20px;padding-right:20px}
+  .hero-name{font-size:28px}
+  th:nth-child(7),td:nth-child(7),th:nth-child(8),td:nth-child(8){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">DB</div>
+      <div>
+        <div class="logo-text">Debdeep Banerjee</div>
+        <div class="logo-sub">Equity Research Portfolio</div>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="header-link" href="mailto:debdeepmba@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        debdeepmba@gmail.com
+      </a>
+      <a class="header-link" href="https://www.linkedin.com/in/debdeep-banerjee-438880248" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+        LinkedIn
+      </a>
+      <button class="add-btn" onclick="openModal()">+ Add trade</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Live trade tracker</div>
+      <h1 class="hero-name">Equity Research<br><span>Portfolio</span></h1>
+      <p class="hero-desc">
+        A structured log of my equity research process — tracking entry rationale, holding conviction, and exit discipline across NSE/BSE listed equities. Each position is backed by a documented investment thesis.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Fundamental Analysis</span>
+        <span class="hero-tag">Technical Setups</span>
+        <span class="hero-tag">Risk Management</span>
+        <span class="hero-tag">NSE · BSE</span>
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="hero-stat">
+        <div class="hero-stat-val" id="hero-trades">0</div>
+        <div class="hero-stat-lbl">Total trades</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" id="hero-wr">—</div>
+        <div class="hero-stat-lbl">Win rate</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val" id="hero-pnl">₹0</div>
+        <div class="hero-stat-lbl">Realised P&amp;L</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-lbl">Total deployed</div>
+      <div class="kpi-val neu" id="kpi-deployed">₹0</div>
+      <div class="kpi-sub" id="kpi-deployed-sub">0 trades logged</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Realised P&amp;L</div>
+      <div class="kpi-val up" id="kpi-pnl">₹0</div>
+      <div class="kpi-sub" id="kpi-pnl-pct">0.00% blended return</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Win rate</div>
+      <div class="kpi-val up" id="kpi-wr">—</div>
+      <div class="kpi-sub" id="kpi-wr-sub">of closed positions</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Avg holding</div>
+      <div class="kpi-val gold" id="kpi-hold">—</div>
+      <div class="kpi-sub" id="kpi-hold-sub">calendar days</div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-card">
+    <div class="chart-card-header">
+      <span class="chart-card-title">P&amp;L performance by position (%)</span>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Profit</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Loss</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Open</span>
+      </div>
+    </div>
+    <div style="position:relative;width:100%;height:200px">
+      <canvas id="pnlChart" role="img" aria-label="Bar chart of P&L percentage per trade"></canvas>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="section-hdr">
+    <div class="section-title">Trade journal</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="tab-bar">
+        <button class="tab active" onclick="setFilter('all',this)">All</button>
+        <button class="tab" onclick="setFilter('open',this)">Open</button>
+        <button class="tab" onclick="setFilter('closed',this)">Closed</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Entry date</th>
+          <th>Entry ₹</th>
+          <th>Exit ₹</th>
+          <th>Sessions / Hold</th>
+          <th>Return %</th>
+          <th>Type</th>
+          <th>Sector</th>
+          <th>Investment thesis</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="10" class="empty-row">No positions logged yet — click <strong style="color:var(--gold)">+ Add trade</strong> to begin.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 Debdeep Banerjee · Equity Research Portfolio · Built to demonstrate research conviction</div>
+    <div class="footer-links">
+      <a class="footer-link" href="mailto:debdeepmba@gmail.com">debdeepmba@gmail.com</a>
+      <a class="footer-link" href="https://www.linkedin.com/in/debdeep-banerjee-438880248" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Log new position</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Ticker symbol *</label>
+        <input type="text" id="f-ticker" placeholder="e.g. RELIANCE" style="text-transform:uppercase">
+      </div>
+      <div class="form-group">
+        <label>Company name</label>
+        <input type="text" id="f-name" placeholder="e.g. Reliance Industries Ltd">
+      </div>
+      <div class="form-group">
+        <label>Sector</label>
+        <input type="text" id="f-sector" placeholder="e.g. Energy, BFSI, IT">
+      </div>
+      <div class="form-group">
+        <label>Trade type</label>
+        <select id="f-type"><option value="Long">Long</option><option value="Short">Short</option></select>
+      </div>
+      <div class="form-group">
+        <label>Entry price (₹) *</label>
+        <input type="number" id="f-entry" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>Entry date</label>
+        <input type="date" id="f-entry-date">
+      </div>
+      <div class="form-group">
+        <label>Exit price (₹) — blank if open</label>
+        <input type="number" id="f-exit" placeholder="0.00" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>Exit date — blank if open</label>
+        <input type="date" id="f-exit-date">
+      </div>
+      <div class="form-group">
+        <label>Quantity / Lots</label>
+        <input type="number" id="f-qty" placeholder="e.g. 100" min="1">
+      </div>
+      <div class="form-group">
+        <label>Trading sessions held</label>
+        <input type="number" id="f-sessions" placeholder="e.g. 5" min="1">
+      </div>
+      <div class="form-group full">
+        <label>Investment thesis (catalyst · valuation · risk)</label>
+        <textarea id="f-thesis" placeholder="e.g. Q2 earnings beat expected on margin expansion. Undervalued on EV/EBITDA vs peers. Strong support at 200-DMA. Target 15% upside in 60 days."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="add-btn" onclick="saveTrade()">Save position</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let trades = JSON.parse(localStorage.getItem('db_trades') || '[]');
+let editIdx = null;
+let filter = 'all';
+let chart = null;
+
+function persist(){ localStorage.setItem('db_trades', JSON.stringify(trades)); }
+
+function openModal(idx){
+  editIdx = idx !== undefined ? idx : null;
+  document.getElementById('modalTitle').textContent = editIdx !== null ? 'Edit position' : 'Log new position';
+  ['ticker','name','sector','type','entry','entry-date','exit','exit-date','qty','sessions','thesis'].forEach(f=>{
+    const el = document.getElementById('f-'+f); if(el) el.value='';
+  });
+  if(editIdx !== null){
+    const t = trades[editIdx];
+    document.getElementById('f-ticker').value = t.ticker||'';
+    document.getElementById('f-name').value = t.name||'';
+    document.getElementById('f-sector').value = t.sector||'';
+    document.getElementById('f-type').value = t.type||'Long';
+    document.getElementById('f-entry').value = t.entry||'';
+    document.getElementById('f-entry-date').value = t.entryDate||'';
+    document.getElementById('f-exit').value = t.exit||'';
+    document.getElementById('f-exit-date').value = t.exitDate||'';
+    document.getElementById('f-qty').value = t.qty||'';
+    document.getElementById('f-sessions').value = t.sessions||'';
+    document.getElementById('f-thesis').value = t.thesis||'';
+  }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('modalBg').classList.remove('open'); editIdx=null; }
+
+function saveTrade(){
+  const ticker = document.getElementById('f-ticker').value.trim().toUpperCase();
+  const entry = parseFloat(document.getElementById('f-entry').value);
+  if(!ticker||isNaN(entry)){ alert('Ticker and entry price are required.'); return; }
+
+  const exitV = parseFloat(document.getElementById('f-exit').value);
+  const exitDate = document.getElementById('f-exit-date').value;
+  const typ = document.getElementById('f-type').value;
+  const isOpen = !exitV || isNaN(exitV);
+
+  let pnlPct = null;
+  if(!isOpen) pnlPct = typ==='Long' ? ((exitV-entry)/entry)*100 : ((entry-exitV)/entry)*100;
+
+  const entryDate = document.getElementById('f-entry-date').value;
+  let holdDays = null;
+  if(entryDate && exitDate){
+    holdDays = Math.round((new Date(exitDate)-new Date(entryDate))/86400000);
+  }
+
+  const t = {
+    ticker, name:document.getElementById('f-name').value.trim(),
+    sector:document.getElementById('f-sector').value.trim(),
+    type:typ, entry, entryDate,
+    exit:isOpen?null:exitV, exitDate:isOpen?null:exitDate,
+    qty:parseInt(document.getElementById('f-qty').value)||null,
+    sessions:parseInt(document.getElementById('f-sessions').value)||null,
+    holdDays, pnlPct, isOpen,
+    thesis:document.getElementById('f-thesis').value.trim()
+  };
+
+  if(editIdx!==null) trades[editIdx]=t; else trades.push(t);
+  persist(); closeModal(); render();
+}
+
+function deleteTrade(idx){
+  if(!confirm('Remove this position?')) return;
+  trades.splice(idx,1); persist(); render();
+}
+
+function setFilter(mode,el){
+  filter=mode;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function fmt(n){ return n!=null&&!isNaN(n)?Math.round(n).toLocaleString('en-IN'):'—'; }
+function fmtPrice(n){ return n!=null&&!isNaN(n)?parseFloat(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'; }
+
+function render(){
+  const list = trades.filter(t=> filter==='all'?true:filter==='open'?t.isOpen:!t.isOpen);
+  const tbody = document.getElementById('tbody');
+
+  if(!list.length){
+    tbody.innerHTML='<tr><td colspan="10" class="empty-row">No positions found.</td></tr>';
+  } else {
+    tbody.innerHTML = list.map(t=>{
+      const ri = trades.indexOf(t);
+      const deployed = t.qty&&t.entry ? '₹'+fmt(t.qty*t.entry) : '';
+      const sessions = t.sessions ? t.sessions+'s'+(t.holdDays?' / '+t.holdDays+'d':'') : (t.holdDays?t.holdDays+'d':'—');
+      const pnlHtml = t.pnlPct===null
+        ? '<span class="pill open">Open</span>'
+        : '<span class="'+(t.pnlPct>=0?'pnl-pos':'pnl-neg')+'">'+(t.pnlPct>=0?'+':'')+t.pnlPct.toFixed(2)+'%</span>';
+      const typePill = '<span class="pill '+(t.type==='Long'?'long':'short')+'">'+t.type+'</span>';
+      return '<tr>'+
+        '<td><div class="ticker">'+t.ticker+'</div>'+(t.name?'<div class="co-name">'+t.name.substring(0,26)+(t.name.length>26?'…':'')+'</div>':'')+'</td>'+
+        '<td class="date-cell">'+(t.entryDate||'—')+(deployed?'<div style="color:var(--text3);font-size:10px;margin-top:2px">'+deployed+'</div>':'')+'</td>'+
+        '<td class="mono-cell">₹'+fmtPrice(t.entry)+'</td>'+
+        '<td class="mono-cell">'+(t.exit?'₹'+fmtPrice(t.exit):'<span class="pnl-open">—</span>')+'</td>'+
+        '<td class="session-cell">'+sessions+'</td>'+
+        '<td>'+pnlHtml+'</td>'+
+        '<td>'+typePill+'</td>'+
+        '<td style="font-size:11px;color:var(--text3);font-family:var(--mono)">'+(t.sector||'—')+'</td>'+
+        '<td class="thesis-cell" title="'+(t.thesis||'').replace(/"/g,"'")+'">'+(t.thesis||'<span style="color:var(--border2)">—</span>')+'</td>'+
+        '<td><div style="display:flex;gap:5px"><button class="icon-btn" onclick="openModal('+ri+')">edit</button><button class="icon-btn del-btn" onclick="deleteTrade('+ri+')">del</button></div></td>'+
+        '</tr>';
+    }).join('');
+  }
+
+  updateKPIs();
+  updateChart();
+}
+
+function updateKPIs(){
+  const closed = trades.filter(t=>!t.isOpen);
+  const deployed = trades.reduce((s,t)=>s+(t.qty&&t.entry?t.qty*t.entry:0),0);
+  const totalPnl = closed.reduce((s,t)=>{
+    if(t.qty&&t.entry&&t.exit) return s+(t.type==='Long'?(t.exit-t.entry)*t.qty:(t.entry-t.exit)*t.qty);
+    return s;
+  },0);
+  const pnlPct = deployed>0?(totalPnl/deployed)*100:0;
+  const wins = closed.filter(t=>t.pnlPct!==null&&t.pnlPct>=0).length;
+  const winRate = closed.length>0?((wins/closed.length)*100).toFixed(0):null;
+  const days = trades.filter(t=>t.holdDays).map(t=>t.holdDays);
+  const avgHold = days.length?Math.round(days.reduce((a,b)=>a+b,0)/days.length):null;
+
+  document.getElementById('kpi-deployed').textContent='₹'+fmt(deployed);
+  document.getElementById('kpi-deployed-sub').textContent=trades.length+' trade'+(trades.length!==1?'s':'')+' logged';
+
+  const pnlEl=document.getElementById('kpi-pnl');
+  pnlEl.textContent=(totalPnl>=0?'+':'')+'₹'+fmt(Math.abs(totalPnl));
+  pnlEl.className='kpi-val '+(totalPnl>=0?'up':'dn');
+  document.getElementById('kpi-pnl-pct').textContent=(pnlPct>=0?'+':'')+pnlPct.toFixed(2)+'% blended return';
+
+  const wrEl=document.getElementById('kpi-wr');
+  wrEl.textContent=winRate!==null?winRate+'%':'—';
+  wrEl.className='kpi-val '+(winRate!==null?(winRate>=50?'up':'dn'):'up');
+  document.getElementById('kpi-wr-sub').textContent=closed.length+' closed position'+(closed.length!==1?'s':'');
+
+  document.getElementById('kpi-hold').textContent=avgHold!==null?avgHold+'d':'—';
+  document.getElementById('kpi-hold-sub').textContent=avgHold!==null?'avg calendar days':'no closed data';
+
+  document.getElementById('hero-trades').textContent=trades.length;
+  document.getElementById('hero-wr').textContent=winRate!==null?winRate+'%':'—';
+  document.getElementById('hero-pnl').textContent=(totalPnl>=0?'+':'')+'₹'+fmt(Math.abs(totalPnl));
+}
+
+function updateChart(){
+  const ctx=document.getElementById('pnlChart').getContext('2d');
+  if(chart){chart.destroy();}
+  if(!trades.length) return;
+  const labels=trades.map(t=>t.ticker+(t.isOpen?' ●':''));
+  const data=trades.map(t=>t.pnlPct!==null?parseFloat(t.pnlPct.toFixed(2)):0);
+  const colors=trades.map(t=>t.isOpen?'rgba(246,173,85,0.7)':(t.pnlPct>=0?'rgba(62,207,142,0.75)':'rgba(245,101,101,0.75)'));
+  const borderColors=trades.map(t=>t.isOpen?'#f6ad55':(t.pnlPct>=0?'#3ecf8e':'#f56565'));
+
+  chart=new Chart(ctx,{
+    type:'bar',
+    data:{labels,datasets:[{data,backgroundColor:colors,borderColor:borderColors,borderWidth:1,borderRadius:5,borderSkipped:false}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{
+        backgroundColor:'#1a2235',borderColor:'rgba(201,168,76,0.3)',borderWidth:1,
+        titleColor:'#e8edf5',bodyColor:'#a0aec0',titleFont:{family:'DM Mono',size:12},
+        callbacks:{label:c=>{const t=trades[c.dataIndex];if(t.isOpen)return'Open position';return(c.raw>=0?'+':'')+c.raw.toFixed(2)+'%';}}
+      }},
+      scales:{
+        x:{ticks:{color:'#6b7a99',font:{family:'DM Mono',size:10},maxRotation:30},grid:{display:false},border:{display:false}},
+        y:{ticks:{color:'#6b7a99',font:{family:'DM Mono',size:10},callback:v=>(v>=0?'+':'')+v+'%'},grid:{color:'rgba(255,255,255,0.04)'},border:{display:false}}
+      }
+    }
+  });
+}
+
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+render();
+</script>
+</body>
+</html>
